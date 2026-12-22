@@ -1,0 +1,102 @@
+/* 米白背景與標題 */
+* {box-sizing:border-box}
+body {margin:0;padding:36px 12px;text-align:center;background:#fff9ec;color:#344657;font:16px/1.55 "Microsoft JhengHei",sans-serif}
+h1 {font-size:clamp(24px,6vw,38px);margin:0}
+h1 span {font-family:"Comic Sans MS",cursive;color:#397aa3}
+p {margin:6px 0 24px}
+button,input,textarea,select {font:inherit;color:inherit;border:2px solid #42596c;border-radius:12px;background:white;padding:9px 16px}
+button {font-weight:bold;cursor:pointer;box-shadow:0 3px #42596c;transition:.15s;margin:4px}
+button:hover {transform:translateY(-2px);background:#eef9ff}
+button:disabled {opacity:.6}
+#enter,#save,#add {background:#ffdf83}
+#toggle {background:#bde7ff}
+#rename {position:absolute;right:12px;top:10px;font-size:14px}
+input,textarea,select {width:100%;margin:6px 0 16px;padding:10px}
+label {display:block;text-align:left}
+
+/* 雙欄佈局：冰箱 + 右側筆記紙即期品清單 */
+.board-layout {
+  display:grid;
+  grid-template-columns:minmax(300px,520px) 250px;
+  gap:24px;
+  align-items:start;
+  justify-content:center;
+  max-width:820px;
+  margin:0 auto 30px;
+}
+
+/* 冰箱門、把手與腳座 */
+main {width:100%;margin:0;position:relative;border-radius:30px;box-shadow:7px 9px #e8dfce;background:#40586b}
+main:before,main:after {content:"";position:absolute;bottom:-11px;left:9%;width:46px;height:14px;background:#40586b;border-radius:5px}
+main:after {left:auto;right:9%}
+.door,#inside {border:3px solid #40586b;background:#addcf6;box-shadow:inset 5px 6px #d5f0ff,inset -6px -5px #8dc5e6;position:relative}
+.top {border-radius:30px 30px 12px 12px;margin-bottom:4px;padding:17px 6% 12px 16%}
+img {width:100%;display:block}
+.bottom {border-radius:12px 12px 30px 30px;padding:16px 14px 16px 12%;height:clamp(330px,44vh,460px)}
+.door:before {content:"";position:absolute;left:4%;width:3%;height:44%;border:2px solid #40586b;background:#fffdf6;border-radius:14px;box-shadow:2px 3px #719fb9;bottom:16%}
+.bottom:before {top:10%;height:32%}
+#login,dialog {background:#fffef9;border:2px solid #40586b;box-shadow:4px 5px #40586b33;border-radius:18px;padding:22px;width:min(330px,94%);color:inherit}
+#login {position:relative;top:50%;transform:translateY(-50%) rotate(-1deg);margin:auto}
+#login:before {content:"";position:absolute;top:-12px;left:35%;width:30%;height:25px;background:#ffe599e6;transform:rotate(-4deg)}
+h2 {margin:0 0 14px;font-size:21px}
+dialog::backdrop {background:#26384966}
+#status {font-size:14px;color:#596777;margin-top:18px}
+
+/* 便利貼 */
+#notes {height:100%;overflow:auto;padding:8px}
+#notes:not([hidden]) {display:flex;flex-wrap:wrap;align-content:flex-start;gap:14px}
+article {text-align:left;overflow-wrap:anywhere;padding:12px;background:#fff3ab;width:calc(50% - 7px);transform:rotate(-1deg);box-shadow:2px 4px #40586b33}
+article:nth-child(even) {transform:rotate(1deg)}
+.pink {background:#ffd6df}
+.green {background:#daf4c9}
+.blue {background:#e0f2ff}
+article p {white-space:pre-wrap;margin:6px 0}
+small {display:block}
+main button {padding:3px 10px;font-size:14px;box-shadow:none;border-width:1px}
+
+/* 冰箱內部與搜尋 */
+#inside {border-radius:28px;padding:18px;height:520px;overflow:auto;background:white;box-shadow:inset 0 0 0 13px #addcf6;text-align:left}
+#searchFood {margin:0 0 12px;padding:8px 12px;font-size:14px}
+section {border-bottom:7px double #98c4da;padding:12px 10px;border-left:6px solid #16a34a;margin-bottom:8px;border-radius:8px;background:#fff}
+section.soon {border-left-color:#d97706;background:#fffbeb}
+section.late {border-left-color:#dc2626;background:#fef2f2}
+.soon {color:#b55200}
+.late {color:#c22}
+
+/* 右側：筆記紙即期品清單 */
+.notepad-panel {
+  position:relative;
+  text-align:left;
+  padding:26px 16px 18px 34px;
+  border-radius:4px 10px 10px 4px;
+  border:2px solid #40586b;
+  box-shadow:5px 7px #e8dfce;
+  background-color:#fffef3;
+  background-image:
+    linear-gradient(to right,transparent 22px,rgba(220,95,95,.38) 22px,rgba(220,95,95,.38) 24px,transparent 24px),
+    repeating-linear-gradient(to bottom,transparent 0px,transparent 31px,rgba(130,175,205,.45) 31px,rgba(130,175,205,.45) 32px);
+  transform:rotate(1.2deg);
+}
+.notepad-tape {
+  position:absolute;
+  top:-11px;
+  left:50%;
+  transform:translateX(-50%) rotate(-2deg);
+  width:76px;
+  height:22px;
+  background:rgba(255,229,153,.88);
+  border:1px solid rgba(64,88,107,.25);
+}
+.notepad-panel h3 {margin:0 0 10px;font-size:17px;line-height:28px;color:#344657}
+.notepad-list {list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:420px;overflow:auto}
+.exp-item {padding:6px 8px;border-radius:6px;border-left:4px solid #d97706;background:rgba(254,243,199,.75);font-size:13px;line-height:1.45}
+.exp-item.late {border-left-color:#dc2626;background:rgba(254,226,226,.82)}
+.exp-item strong {display:block;font-size:14px}
+.notepad-empty {font-size:13px;color:#64748b;padding:4px 2px}
+
+@media(max-width:850px){
+  body:has(#rename:not([hidden])) {padding-top:70px}
+  .board-layout {grid-template-columns:1fr;max-width:520px}
+  .notepad-panel {transform:rotate(0deg)}
+}
+@media(max-width:480px){article {width:100%}body {font-size:15px}#login {padding:18px 10px}}
